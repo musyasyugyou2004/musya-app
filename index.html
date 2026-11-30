@@ -1,11 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172a">
+  <title>ちいさな冒険</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
-    ようこそ私のページへ
+  <main class="game">
+    <header class="game__header">
+      <div>
+        <p class="eyebrow">SIDE-SCROLLING MINI GAME</p>
+        <h1>ちいさな冒険</h1>
+      </div>
+      <button class="restart" id="restart" type="button">最初から</button>
+    </header>
+
+    <section class="game__stage" aria-label="ゲーム画面">
+      <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム">
+        このゲームを遊ぶには、Canvasに対応したブラウザーが必要です。
+      </canvas>
+      <div class="game__hint" id="hint">← → / A D で移動　・　Space / ↑ / W でジャンプ</div>
+    </section>
+
+    <footer class="game__footer">
+      <span>足場を渡って、ゴールの旗を目指そう。</span>
+      <span><kbd>R</kbd> でやり直し</span>
+    </footer>
+  </main>
 </body>
 </html>

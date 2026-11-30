@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  color: #f5f7ff;
+  background:
+    radial-gradient(ellipse at 50% 0%, #26345a 0, transparent 55%),
+    #10172a;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.game {
+  width: min(100%, 1000px);
+}
+
+.game__header,
+.game__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.game__header {
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #9eadd3;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  letter-spacing: 0.04em;
+}
+
+.restart {
+  padding: 9px 16px;
+  border: 1px solid #536287;
+  border-radius: 999px;
+  background: #222e4c;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.restart:hover {
+  transform: translateY(-1px);
+  background: #304064;
+}
+
+.restart:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+.game__stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #526184;
+  border-radius: 16px;
+  background: #8bd5f5;
+  box-shadow: 0 24px 70px #0005;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.game__hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: auto;
+  padding: 8px 14px;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  color: #fff;
+  background: #10172ac9;
+  font-size: clamp(0.7rem, 2.4vw, 0.85rem);
+  text-align: center;
+  pointer-events: none;
+}
+
+.game__footer {
+  margin-top: 14px;
+  color: #aab6d3;
+  font-size: 0.85rem;
+}
+
+kbd {
+  padding: 2px 6px;
+  border: 1px solid #536287;
+  border-radius: 5px;
+  color: #f5f7ff;
+  background: #222e4c;
+  font: inherit;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .game__footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+
+  .game__hint {
+    bottom: 7px;
+    padding: 6px 10px;
+  }
+}
